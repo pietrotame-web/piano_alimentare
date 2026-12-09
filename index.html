@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-11-18-3';
+  const VERSIONE = '2026-12-09-1';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -750,6 +750,16 @@
       2: [[PS, 'Sgombro', 'Zucchine', 'Olio EVO'], { [PS]: 110, 'Sgombro': 100, 'Zucchine': 200, 'Olio EVO': 2 }],
       3: [['Mela', 'Gallette al cioccolato'], { 'Mela': 150 }],
       4: [['Broccoli', 'Uova', 'Gallette', 'Olio EVO'], { 'Broccoli': 200, 'Uova': 3, 'Gallette': 4, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-08-diario', data: '2026-12-08', pasti: {
+      0: [['Pane senza glutine', 'Marmellata 100% frutta', 'Crema di mandorle 100%'], {}],
+      1: [['Fruttino'], {}],
+      2: [[PS, 'Spinaci', 'Uova', 'Olio EVO'], { 'Spinaci': 200, 'Uova': 3, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-09-diario', data: '2026-12-09', allenamento: { muscolare: true }, pasti: {
+      0: [['Pane senza glutine', 'Marmellata 100% frutta', 'Crema di mandorle 100%'], {}],
+      1: [['Fruttino', 'Triangolini di mais'], { 'Triangolini di mais': 20 }],
+      2: [[PS, 'Broccoli', 'Formaggio spalmabile', 'Olio EVO'], { [PS]: 110, 'Broccoli': 200, 'Formaggio spalmabile': 100, 'Olio EVO': 1 }]
     } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,

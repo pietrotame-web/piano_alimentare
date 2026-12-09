@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-09-2';
+  const VERSIONE = '2026-12-09-3';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -689,6 +689,12 @@
       { c: 'Verdure', n: 'Funghi', u: 'g', p: '', k: 20, pr: 3.7, ca: 0.8, gr: 0.2,
         f: 'Valori tipici INRAN/CREA dei funghi prataioli coltivati, crudi' }
     ] },
+    { id: '2026-12-09-ceci-lenticchie', voci: [
+      { c: 'Proteine', n: 'Ceci', u: 'g', p: 100, k: 100, pr: 6.7, ca: 13, gr: 2.3,
+        f: 'Tabelle INRAN, ceci in scatola scolati (cotti); le etichette delle marche danno 110-128 kcal' },
+      { c: 'Proteine', n: 'Lenticchie', u: 'g', p: 100, k: 82, pr: 5, ca: 15.4, gr: 0.5,
+        f: 'Tabelle INRAN, lenticchie in scatola scolate (cotte)' }
+    ] },
     // Se la voce generica "Patatine in busta" era già stata aggiunta, diventa la San Carlo (anche nei giorni già segnati)
     { id: '2026-11-16-patatine-sancarlo', voci: [
       Object.assign({ sostituisce: 'Patatine in busta' }, { c: 'Extra', n: 'Patatine San Carlo grigliate', u: 'g', p: 30, k: 503, pr: 7.4, ca: 55, gr: 27,
@@ -766,6 +772,9 @@
     } },
     { id: '2026-12-09-merenda', data: '2026-12-09', pasti: {
       3: [['Banana', 'Gallette al cioccolato'], {}]
+    } },
+    { id: '2026-12-09-cena', data: '2026-12-09', pasti: {
+      4: [['Ceci', 'Olio EVO'], { 'Ceci': 100, 'Olio EVO': 2 }]
     } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,

@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-09-3';
+  const VERSIONE = '2026-12-10-1';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -695,6 +695,10 @@
       { c: 'Proteine', n: 'Lenticchie', u: 'g', p: 100, k: 82, pr: 5, ca: 15.4, gr: 0.5,
         f: 'Tabelle INRAN, lenticchie in scatola scolate (cotte)' }
     ] },
+    { id: '2026-12-10-quinoa', voci: [
+      { c: 'Carboidrati', n: 'Quinoa cotta', u: 'g', p: 130, k: 120, pr: 4.4, ca: 21.3, gr: 1.9,
+        f: 'Valori USDA della quinoa cotta (peso da cotta; 100 g crudi diventano circa 270 g cotti)' }
+    ] },
     // Se la voce generica "Patatine in busta" era già stata aggiunta, diventa la San Carlo (anche nei giorni già segnati)
     { id: '2026-11-16-patatine-sancarlo', voci: [
       Object.assign({ sostituisce: 'Patatine in busta' }, { c: 'Extra', n: 'Patatine San Carlo grigliate', u: 'g', p: 30, k: 503, pr: 7.4, ca: 55, gr: 27,
@@ -775,6 +779,14 @@
     } },
     { id: '2026-12-09-cena', data: '2026-12-09', pasti: {
       4: [['Ceci', 'Olio EVO'], { 'Ceci': 100, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-09-cena-aggiunta', data: '2026-12-09', aggiungi: true, pasti: {
+      4: [['Gallette', 'Vellutata di verdure'], { 'Gallette': 4, 'Vellutata di verdure': 200 }]
+    } },
+    { id: '2026-12-10-diario', data: '2026-12-10', pasti: {
+      0: [['Corn flakes', 'Cioccolato fondente', 'Yogurt greco'], { 'Corn flakes': 40, 'Cioccolato fondente': 20, 'Yogurt greco': 150 }],
+      1: [['Triangolini di mais', 'Fruttino'], { 'Triangolini di mais': 20 }],
+      2: [['Quinoa cotta', 'Carne bianca', 'Verdura cotta', 'Olio EVO'], { 'Quinoa cotta': 130, 'Carne bianca': 170, 'Verdura cotta': 100, 'Olio EVO': 2 }]
     } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,

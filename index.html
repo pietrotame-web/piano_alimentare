@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-12-2';
+  const VERSIONE = '2026-12-12-3';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -816,6 +816,9 @@
       2: [['Riso nero/basmati/rosso', 'Fagiolini', 'Carne rossa', 'Olio EVO'], { 'Riso nero/basmati/rosso': 90, 'Fagiolini': 150, 'Carne rossa': 70, 'Olio EVO': 3 }],
       3: [['Banana', 'Gallette'], { 'Gallette': 2 }]
     } },
+    { id: '2026-12-10-gallette-cioccolato', data: '2026-12-10', sostituisci: { 3: ['Gallette', 'Gallette al cioccolato'] } },
+    { id: '2026-12-11-gallette-cioccolato', data: '2026-12-11', sostituisci: { 3: ['Gallette', 'Gallette al cioccolato'] } },
+    { id: '2026-12-12-gallette-cioccolato', data: '2026-12-12', sostituisci: { 3: ['Gallette', 'Gallette al cioccolato'] } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,
       pasti: { 3: [['3 gallette + crema di mandorle e marmellata'], {}] } }))
@@ -842,7 +845,14 @@
     for (const a of diario) {
       const ref = docGiorno(a.data), d = await ref.get();
       const pasti = (d.exists && d.data().pasti) || {};
-      Object.keys(a.pasti).forEach((i) => {
+      Object.keys(a.sostituisci || {}).forEach((i) => {   // cambia un alimento con un altro nello stesso pasto
+        const [vecchio, nuovo] = a.sostituisci[i], prima = pasti[i];
+        if (!prima || (prima.alimenti || []).indexOf(vecchio) < 0) return;
+        const quantita = Object.assign({}, prima.quantita || {});
+        if (vecchio in quantita) { quantita[nuovo] = quantita[vecchio]; delete quantita[vecchio]; }
+        pasti[i] = { alimenti: prima.alimenti.map((n) => (n === vecchio ? nuovo : n)), quantita: quantita };
+      });
+      Object.keys(a.pasti || {}).forEach((i) => {
         const prima = pasti[i] || { alimenti: [], quantita: {} };
         if (a.aggiungi) {   // si aggiunge a quello che c'è già
           const alimenti = (prima.alimenti || []).slice();

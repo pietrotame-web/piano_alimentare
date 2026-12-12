@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-10-2';
+  const VERSIONE = '2026-12-12-1';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -704,6 +704,10 @@
       Object.assign({ sostituisce: 'Quinoa cotta' }, { c: 'Carboidrati', n: 'Quinoa', u: 'g', p: 80, k: 368, pr: 14.1, ca: 64.2, gr: 6.1,
         f: 'Valori USDA della quinoa cruda (peso a crudo)' })
     ] },
+    { id: '2026-12-12-carne-rossa', voci: [
+      { c: 'Proteine', n: 'Carne rossa', u: 'g', p: 100, k: 127, pr: 20.5, ca: 0, gr: 5,
+        f: 'Tabelle INRAN/CREA, bovino adulto magro (filetto) crudo; peso a crudo' }
+    ] },
     // Se la voce generica "Patatine in busta" era già stata aggiunta, diventa la San Carlo (anche nei giorni già segnati)
     { id: '2026-11-16-patatine-sancarlo', voci: [
       Object.assign({ sostituisce: 'Patatine in busta' }, { c: 'Extra', n: 'Patatine San Carlo grigliate', u: 'g', p: 30, k: 503, pr: 7.4, ca: 55, gr: 27,
@@ -795,6 +799,20 @@
     } },
     // Quinoa del pranzo del 10 a 80 g crudi (corregge i 130 g da cotta, se erano già stati segnati)
     { id: '2026-12-10-quinoa-80', data: '2026-12-10', aggiungi: true, pasti: { 2: [['Quinoa'], { 'Quinoa': 80 }] } },
+    { id: '2026-12-10-merenda-cena', data: '2026-12-10', pasti: {
+      3: [['Banana', 'Gallette'], { 'Gallette': 2 }],
+      4: [['Lenticchie', 'Zucchine', 'Riso nero/basmati/rosso', 'Olio EVO'], { 'Lenticchie': 100, 'Zucchine': 200, 'Riso nero/basmati/rosso': 80, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-11-diario', data: '2026-12-11', pasti: {
+      0: [['Pane senza glutine', 'Marmellata 100% frutta', 'Crema di mandorle 100%'], {}],
+      2: [[PS, 'Zucchine', 'Lenticchie', 'Olio EVO'], { [PS]: 90, 'Zucchine': 100, 'Lenticchie': 100, 'Olio EVO': 2 }],
+      3: [['Frutta fresca', 'Gallette'], { 'Frutta fresca': 150, 'Gallette': 2 }],
+      4: [['Riso nero/basmati/rosso', 'Zucchine', 'Prosciutto crudo di Parma', 'Olio EVO'], { 'Riso nero/basmati/rosso': 100, 'Zucchine': 150, 'Prosciutto crudo di Parma': 60, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-12-diario', data: '2026-12-12', pasti: {
+      2: [['Riso nero/basmati/rosso', 'Fagiolini', 'Carne rossa', 'Olio EVO'], { 'Riso nero/basmati/rosso': 90, 'Fagiolini': 150, 'Carne rossa': 70, 'Olio EVO': 3 }],
+      3: [['Banana', 'Gallette'], { 'Gallette': 2 }]
+    } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,
       pasti: { 3: [['3 gallette + crema di mandorle e marmellata'], {}] } }))

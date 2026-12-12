@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-12-1';
+  const VERSIONE = '2026-12-12-2';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -808,6 +808,9 @@
       2: [[PS, 'Zucchine', 'Lenticchie', 'Olio EVO'], { [PS]: 90, 'Zucchine': 100, 'Lenticchie': 100, 'Olio EVO': 2 }],
       3: [['Frutta fresca', 'Gallette'], { 'Frutta fresca': 150, 'Gallette': 2 }],
       4: [['Riso nero/basmati/rosso', 'Zucchine', 'Prosciutto crudo di Parma', 'Olio EVO'], { 'Riso nero/basmati/rosso': 100, 'Zucchine': 150, 'Prosciutto crudo di Parma': 60, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-12-colazione', data: '2026-12-12', pasti: {
+      0: [['Latte parzialmente scremato', 'Biscotti di riso o grano saraceno'], { 'Latte parzialmente scremato': 200, 'Biscotti di riso o grano saraceno': 44 }]
     } },
     { id: '2026-12-12-diario', data: '2026-12-12', pasti: {
       2: [['Riso nero/basmati/rosso', 'Fagiolini', 'Carne rossa', 'Olio EVO'], { 'Riso nero/basmati/rosso': 90, 'Fagiolini': 150, 'Carne rossa': 70, 'Olio EVO': 3 }],

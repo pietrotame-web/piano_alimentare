@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-16-2';
+  const VERSIONE = '2026-12-16-3';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -828,6 +828,14 @@
     } },
     { id: '2026-12-16-pranzo', data: '2026-12-16', pasti: {
       2: [['Riso nero/basmati/rosso', 'Carne bianca', 'Broccoli', 'Olio EVO'], { 'Riso nero/basmati/rosso': 80, 'Carne bianca': 170, 'Broccoli': 200, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-16-diario', data: '2026-12-16', pasti: {
+      0: [['Latte parzialmente scremato', 'Pane senza glutine', 'Cioccolato fondente'], { 'Latte parzialmente scremato': 200, 'Pane senza glutine': 50, 'Cioccolato fondente': 20 }],
+      1: [['Fruttino'], {}],
+      3: [['Banana', 'Gallette al cioccolato'], { 'Gallette al cioccolato': 2 }]
+    } },
+    { id: '2026-12-15-triangolini', data: '2026-12-15', aggiungi: true, pasti: {
+      1: [['Triangolini di mais'], { 'Triangolini di mais': 20 }]
     } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,

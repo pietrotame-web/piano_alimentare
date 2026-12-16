@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-16-4';
+  const VERSIONE = '2026-12-16-5';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -708,6 +708,10 @@
       { c: 'Proteine', n: 'Carne rossa', u: 'g', p: 100, k: 127, pr: 20.5, ca: 0, gr: 5,
         f: 'Tabelle INRAN/CREA, bovino adulto magro (filetto) crudo; peso a crudo' }
     ] },
+    { id: '2026-12-16-fagioli', voci: [
+      { c: 'Proteine', n: 'Fagioli', u: 'g', p: 100, k: 91, pr: 6.7, ca: 15.9, gr: 0.5,
+        f: 'Tabelle italiane (my-personaltrainer.it), fagioli borlotti in scatola scolati; Yazio/FatSecret danno 83 kcal' }
+    ] },
     // Se la voce generica "Patatine in busta" era già stata aggiunta, diventa la San Carlo (anche nei giorni già segnati)
     { id: '2026-11-16-patatine-sancarlo', voci: [
       Object.assign({ sostituisce: 'Patatine in busta' }, { c: 'Extra', n: 'Patatine San Carlo grigliate', u: 'g', p: 30, k: 503, pr: 7.4, ca: 55, gr: 27,
@@ -838,6 +842,9 @@
       1: [['Triangolini di mais'], { 'Triangolini di mais': 20 }]
     } },
     { id: '2026-12-15-allenamento', data: '2026-12-15', allenamento: { muscolare: true } },
+    { id: '2026-12-16-cena', data: '2026-12-16', pasti: {
+      4: [['Fagioli', 'Pane senza glutine', 'Peperoni', 'Olio EVO'], { 'Fagioli': 100, 'Pane senza glutine': 90, 'Peperoni': 125, 'Olio EVO': 3 }]
+    } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,
       pasti: { 3: [['3 gallette + crema di mandorle e marmellata'], {}] } }))

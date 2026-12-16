@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-12-3';
+  const VERSIONE = '2026-12-16-1';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -819,6 +819,13 @@
     { id: '2026-12-10-gallette-cioccolato', data: '2026-12-10', sostituisci: { 3: ['Gallette', 'Gallette al cioccolato'] } },
     { id: '2026-12-11-gallette-cioccolato', data: '2026-12-11', sostituisci: { 3: ['Gallette', 'Gallette al cioccolato'] } },
     { id: '2026-12-12-gallette-cioccolato', data: '2026-12-12', sostituisci: { 3: ['Gallette', 'Gallette al cioccolato'] } },
+    { id: '2026-12-15-diario', data: '2026-12-15', pasti: {
+      0: [['Latte parzialmente scremato', 'Corn flakes', 'Cioccolato fondente'], { 'Latte parzialmente scremato': 200, 'Corn flakes': 40, 'Cioccolato fondente': 20 }],
+      1: [['Fruttino'], {}],
+      2: [[PS, 'Pesce fresco o surgelato', 'Olio EVO'], { [PS]: 110, 'Pesce fresco o surgelato': 180, 'Olio EVO': 2 }],
+      3: [['Banana', 'Gallette al cioccolato'], { 'Gallette al cioccolato': 2 }],
+      4: [['Pesce fresco o surgelato', 'Broccoli', 'Patate', 'Olio EVO'], { 'Pesce fresco o surgelato': 180, 'Broccoli': 200, 'Patate': 250, 'Olio EVO': 2 }]
+    } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,
       pasti: { 3: [['3 gallette + crema di mandorle e marmellata'], {}] } }))

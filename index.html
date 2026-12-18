@@ -481,7 +481,7 @@
 <script>
 (function () {
   // Versione dell'app: se su GitHub ce n'è una diversa, l'app si ricarica da sola con quella nuova
-  const VERSIONE = '2026-12-16-5';
+  const VERSIONE = '2026-12-18-1';
   async function controllaAggiornamento() {
     try {
       const r = await fetch('index.html?controllo=' + Date.now(), { cache: 'no-store' });
@@ -844,6 +844,16 @@
     { id: '2026-12-15-allenamento', data: '2026-12-15', allenamento: { muscolare: true } },
     { id: '2026-12-16-cena', data: '2026-12-16', pasti: {
       4: [['Fagioli', 'Pane senza glutine', 'Peperoni', 'Olio EVO'], { 'Fagioli': 100, 'Pane senza glutine': 90, 'Peperoni': 125, 'Olio EVO': 3 }]
+    } },
+    { id: '2026-12-17-diario', data: '2026-12-17', pasti: {
+      0: [['Latte parzialmente scremato', 'Pane senza glutine', 'Marmellata 100% frutta'], { 'Latte parzialmente scremato': 200, 'Pane senza glutine': 90 }],
+      1: [['Fruttino', 'Triangolini di mais'], { 'Triangolini di mais': 20 }],
+      2: [[PS, 'Fagioli', 'Olio EVO'], { [PS]: 90, 'Fagioli': 100, 'Olio EVO': 2 }],
+      3: [['Banana', 'Gallette al cioccolato'], { 'Gallette al cioccolato': 2 }],
+      4: [['Riso nero/basmati/rosso', 'Formaggi freschi', 'Vellutata di verdure', 'Olio EVO'], { 'Riso nero/basmati/rosso': 80, 'Formaggi freschi': 100, 'Vellutata di verdure': 200, 'Olio EVO': 2 }]
+    } },
+    { id: '2026-12-18-pranzo', data: '2026-12-18', pasti: {
+      2: [[PS, 'Vellutata di verdure', 'Formaggi freschi', 'Olio EVO'], { [PS]: 90, 'Vellutata di verdure': 200, 'Formaggi freschi': 100, 'Olio EVO': 2 }]
     } },
     // Merenda pre-allenamento di lunedì, martedì e mercoledì: si AGGIUNGE a quella già segnata
     ...['2026-11-09', '2026-11-10', '2026-11-11'].map((d) => ({ id: d + '-pre-allenamento', data: d, aggiungi: true,
